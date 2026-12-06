@@ -1,0 +1,108 @@
+<div id="app">
+<canvas id="game" aria-label="ZONE RUSH arena"></canvas>
+<div id="hud" hidden>
+  <div id="score" class="card"><div id="pct">0.00%</div><div id="bar"><i></i></div><div class="meta"><span id="kills">0 KOs</span><span id="best">Best 0%</span></div></div>
+  <button id="pauseBtn" class="card" aria-label="Pause">❚❚</button>
+  <div id="board" class="card"><h3>Leaderboard</h3><div id="rows"></div></div>
+  <canvas id="mini" class="card" aria-label="Minimap"></canvas>
+  <div id="timer" class="card" hidden></div>
+  <div id="feed" aria-live="polite"></div>
+  <div id="stick" hidden><div id="knob"></div></div>
+</div>
+
+<div id="menu" class="screen"><div class="panel card">
+  <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f7cff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path d="M32 3 57 17.500V46.500L32 61 7 46.500V17.500Z" fill="url(#lg)"/><path d="M20 20H45L31 32H42L19 47 27 35H18Z" fill="#fff"/><circle cx="48" cy="44" r="4" fill="#ffd43b"/></svg><h1>ZONE <em>RUSH.IO</em> 🔥</h1></div>
+  <p class="tag">CLAIM YOUR ZONE. RULE THE WORLD.</p>
+  <div class="me-card" id="meCard"><div><strong id="myName">Guest</strong><small id="myId">Go online to get your player ID</small></div><button class="mini-btn" id="copyIdBtn" hidden>Copy ID</button></div>
+  <button class="btn main" id="quickBtn">Quick match</button>
+  <div class="pair"><button class="btn" id="friendsBtn">Play with friends</button><button class="btn" id="chooseBtn">Practice vs AI</button></div>
+  <div class="pair"><button class="btn" id="socialBtn">Find players</button><button class="btn" id="customBtn">Customise</button></div>
+  <p class="sub" id="netStatus" style="margin-bottom:0">Checking for the game server…</p>
+</div></div>
+
+<div id="custom_" class="screen" hidden><div class="panel card">
+  <h2>Customise</h2>
+  <div class="opt">Skin<div class="seg" data-key="skin" id="skins"></div></div>
+  <div class="opt">Colour<div class="seg" data-key="color" id="colors"><input type="color" id="custom" aria-label="Custom colour"></div></div>
+  <div class="opt">Touch control<div class="seg" data-key="touch"><button data-v="joystick">Joystick</button><button data-v="drag">Drag</button></div></div>
+  <div class="opt">Sound<div class="seg" data-key="sound"><button data-v="on">On</button><button data-v="off">Off</button></div></div>
+  <button class="btn main" id="customDone">Done</button>
+</div></div>
+
+<div id="name" class="screen" hidden><form class="panel card" id="nameForm">
+  <h2>Pick a username</h2><p class="sub">You get a permanent player ID that friends can search for.</p>
+  <div class="field"><input type="text" id="nameInput" maxlength="16" placeholder="Username" aria-label="Username" autocomplete="off"><button class="btn main" id="nameSave">Save</button></div>
+  <button type="button" class="btn" data-home>Back</button>
+</form></div>
+
+<div id="offline" class="screen" hidden><div class="panel card">
+  <h2>Online play needs the server</h2>
+  <p class="note">This copy of ZONE RUSH.IO is running without its game server, so only Practice works here. Download the project, run <b>node server.js</b> (or put it on a web host), then open the server's address in your browser.</p>
+  <button class="btn main" data-home>Back</button>
+</div></div>
+
+<div id="friends" class="screen" hidden><div class="panel card">
+  <h2>Play with friends</h2><p class="sub">Make a private room, or enter a friend's code.</p>
+  <button class="btn main" id="createBtn">Create room</button>
+  <form class="field" id="joinForm"><input type="text" id="codeInput" maxlength="8" placeholder="ZR-12345" aria-label="Room code" autocomplete="off"><button class="btn">Join room</button></form>
+  <button class="btn" data-home>Back</button>
+</div></div>
+
+<div id="lobby" class="screen" hidden><div class="panel card">
+  <p class="sub" style="margin:0">Room code</p><div class="code" id="roomCode"></div>
+  <div class="pair"><button class="btn" id="copyCodeBtn">Copy code</button><button class="btn" id="copyLinkBtn">Copy invite link</button></div>
+  <div class="list" id="members"></div>
+  <div class="opt">Map<select id="mapSelect" aria-label="Map"></select></div>
+  <button class="btn main" id="readyBtn">I'm ready</button>
+  <button class="btn" data-leave>Leave room</button>
+</div></div>
+
+<div id="social" class="screen" hidden><div class="panel card">
+  <h2>Players</h2>
+  <div class="me-card"><div><strong id="profName"></strong><small id="profStats"></small></div></div>
+  <form class="field" id="renameForm"><input type="text" id="renameInput" maxlength="16" aria-label="New username" placeholder="New username"><button class="btn">Rename</button></form>
+  <form class="field" id="searchForm"><input type="search" id="searchInput" maxlength="16" aria-label="Search players" placeholder="Name or ID, like ZR-12345"><button class="btn">Search</button></form>
+  <div class="list" id="found"></div>
+  <button class="btn" data-home>Back</button>
+</div></div>
+
+<div id="results" class="screen" hidden><div class="panel card">
+  <h2 id="resTitle">Match over</h2><p class="sub" id="resNext"></p>
+  <div class="list" id="ranking"></div>
+  <button class="btn main" id="resRoom">Back to room</button>
+  <button class="btn" data-leave>Leave</button>
+</div></div>
+
+<div id="select" class="screen" hidden><div class="panel wide card">
+  <h2>Practice vs AI</h2><p class="sub">Best on this difficulty: <b id="menuBest">0.00%</b></p>
+  <div class="opt">Difficulty<div class="seg" data-key="diff"><button data-v="easy">Easy</button><button data-v="normal">Normal</button><button data-v="hard">Hard</button><button data-v="expert">Expert</button></div></div>
+  <div class="opt">Opponents<div class="seg" data-key="bots"><button data-v="6">6</button><button data-v="8">8</button><button data-v="10">10</button></div></div>
+  <div id="maps"></div>
+  <div class="actions"><button class="btn" id="backBtn">Back</button><button class="btn main" id="playBtn">Start game</button></div>
+</div></div>
+
+<div id="pause" class="screen" hidden><div class="panel card">
+  <h2>Paused</h2><p class="sub" id="pauseText">Take a breath. The arena is frozen.</p>
+  <button class="btn main" id="resumeBtn">Resume</button>
+  <button class="btn" id="muteBtn">Sound: on</button>
+  <button class="btn" id="restartBtn">Restart game</button>
+  <button class="btn" id="quitBtn">Main menu</button>
+  <button class="btn" data-leave id="pauseLeave">Leave match</button>
+</div></div>
+
+<div id="over" class="screen" hidden><div class="panel card">
+  <h2 id="overTitle">Knocked out</h2><p class="sub" id="overWhy"></p><div id="newBest" hidden>New best score!</div>
+  <div class="stats"><div>Peak territory<strong id="oPeak"></strong></div><div>Best<strong id="oBest"></strong></div><div>Knockouts<strong id="oKills"></strong></div><div>Time alive<strong id="oTime"></strong></div></div>
+  <button class="btn main" id="respawnBtn">Respawn</button>
+  <button class="btn" id="newBtn">Restart game</button>
+  <button class="btn" id="mapBtn">Change map</button>
+  <button class="btn" id="menuBtn">Main menu</button>
+  <button class="btn" data-leave id="overLeave">Leave match</button>
+</div></div>
+<div id="chat" class="card" hidden>
+  <button id="chatHead" aria-expanded="true"><span>Room chat</span><span id="unread" hidden>0</span><span id="chatToggle">▾</span></button>
+  <div id="chatLog" role="log" aria-live="polite"></div>
+  <form id="chatForm"><input type="text" id="chatInput" maxlength="200" placeholder="Message…" aria-label="Chat message" autocomplete="off" enterkeyhint="send"><button>Send</button></form>
+</div>
+<div id="error" role="alert" hidden></div>
+</div>
