@@ -1,3 +1,4 @@
+
 <div id="app">
 <canvas id="game" aria-label="ZONE RUSH arena"></canvas>
 <div id="hud" hidden>
@@ -11,7 +12,10 @@
 </div>
 
 <div id="menu" class="screen"><div class="panel card">
-  <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f7cff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path d="M32 3 57 17.500V46.500L32 61 7 46.500V17.500Z" fill="url(#lg)"/><path d="M20 20H45L31 32H42L19 47 27 35H18Z" fill="#fff"/><circle cx="48" cy="44" r="4" fill="#ffd43b"/></svg><h1>ZONE <em>RUSH.IO</em> 🔥</h1></div>
+  <div class="logo">
+    <img src="/logo.webp" alt="ZONE RUSH.IO Logo">
+    <h1>ZONE <em>RUSH.IO</em> 🔥</h1>
+  </div>
   <p class="tag">CLAIM YOUR ZONE. RULE THE WORLD.</p>
   <div class="me-card" id="meCard"><div><strong id="myName">Guest</strong><small id="myId">Go online to get your player ID</small></div><button class="mini-btn" id="copyIdBtn" hidden>Copy ID</button></div>
   <button class="btn main" id="quickBtn">Quick match</button>
@@ -99,6 +103,7 @@
   <button class="btn" id="menuBtn">Main menu</button>
   <button class="btn" data-leave id="overLeave">Leave match</button>
 </div></div>
+
 <div id="chat" class="card" hidden>
   <button id="chatHead" aria-expanded="true"><span>Room chat</span><span id="unread" hidden>0</span><span id="chatToggle">▾</span></button>
   <div id="chatLog" role="log" aria-live="polite"></div>
